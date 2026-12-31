@@ -2,19 +2,15 @@ use tube::{Game, NamedColor::*, Solver};
 fn main() {
     // TOP OF TUBE IS LEFT
     let mut game = Game::from_named(vec![
-        [Purple, Sky, Navy, Red],
-        [Red, Lime, Brown, Grey],
-        [Yellow, Green, Navy, Grey],
-        [Yellow, Green, Navy, Yellow],
-        [Pink, Moss, Sky, Grey],
-        [Moss, Sky, Lime, Purple],
-        [Pink, Grey, Brown, Orange],
-        [Red, Brown, Pink, Purple],
-        [Purple, Moss, Green, Brown],
-        [Sky, Moss, Lime, Yellow],
-        [Orange, Lime, Green, Orange],
-        [Orange, Red, Navy, Pink],
-        [Empty; 4],
+        [Red, Pink, Purple, Moss],
+        [Purple, Sky, Purple, Grey],
+        [Purple, Orange, Moss, Red],
+        [Navy, Pink, Orange, Sky],
+        [Moss, Grey, Sky, Grey],
+        [Navy, Grey, Sky, Orange],
+        [Navy, Lime, Lime, Orange],
+        [Pink, Lime, Lime, Red],
+        [Moss, Red, Navy, Pink],
         [Empty; 4],
         [Empty; 4],
     ]);
@@ -50,7 +46,7 @@ fn main() {
 
 #[cfg(test)]
 mod test {
-    use tube::{Game, Solver};
+    use tube::{Game, NamedColor::*, Solver};
     // --- Solutions ---
 
     fn test_game(mut game: Game, fails: bool) {
@@ -1123,6 +1119,25 @@ mod test {
                 [9, 10, 11, 7],
                 [0; 4],
                 [0; 4],
+            ]),
+            false,
+        );
+    }
+    #[test]
+    fn game_3308() {
+        test_game(
+            Game::from_named(vec![
+                [Red, Pink, Purple, Moss],
+                [Purple, Sky, Purple, Grey],
+                [Purple, Orange, Moss, Red],
+                [Navy, Pink, Orange, Sky],
+                [Moss, Grey, Sky, Grey],
+                [Navy, Grey, Sky, Orange],
+                [Navy, Lime, Lime, Orange],
+                [Pink, Lime, Lime, Red],
+                [Moss, Red, Navy, Pink],
+                [Empty; 4],
+                [Empty; 4],
             ]),
             false,
         );

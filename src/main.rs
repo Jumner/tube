@@ -1,50 +1,51 @@
-use tube::{Game, Solver};
+use tube::{Game, NamedColor::*, Solver};
 fn main() {
     // TOP OF TUBE IS LEFT
-    // let mut game = Game::new(vec![
-    //     [4, 3, 2, 1],
-    //     [1, 7, 6, 5],
-    //     [9, 8, 2, 5],
-    //     [9, 8, 2, 9],
-    //     [11, 10, 3, 5],
-    //     [10, 3, 7, 4],
-    //     [11, 5, 6, 12],
-    //     [1, 6, 11, 4],
-    //     [4, 10, 8, 6],
-    //     [3, 10, 7, 9],
-    //     [12, 7, 8, 12],
-    //     [12, 1, 2, 11],
-    //     [0; 4],
-    //     [0; 4],
-    //     [0; 4],
-    // ]);
-    let mut wins = 0;
-    let mut losses = 0;
-    loop {
-        let game = Game::generate_random(12, 3);
-        if Solver::new(game).solve() {
-            wins += 1;
-        } else {
-            losses += 1;
-        }
-        println!("Wins: {wins}\nLoss: {losses}");
-    }
-    // let mut solver = Solver::new(game.clone());
-    // for (from, to) in solver
-    //     .get_solutions()
-    //     .unwrap()
-    //     .iter()
-    //     .nth(0)
-    //     .unwrap()
-    //     .iter()
-    // {
-    //     println!("Game: {:?}", game);
-    //     println!("Move {from} to {to}");
-    //     if !game.pour(from - 1, to - 1) {
-    //         println!("MOVE INVALID");
+    let mut game = Game::from_named(vec![
+        [Purple, Sky, Navy, Red],
+        [Red, Lime, Brown, Grey],
+        [Yellow, Green, Navy, Grey],
+        [Yellow, Green, Navy, Yellow],
+        [Pink, Moss, Sky, Grey],
+        [Moss, Sky, Lime, Purple],
+        [Pink, Grey, Brown, Orange],
+        [Red, Brown, Pink, Purple],
+        [Purple, Moss, Green, Brown],
+        [Sky, Moss, Lime, Yellow],
+        [Orange, Lime, Green, Orange],
+        [Orange, Red, Navy, Pink],
+        [Empty; 4],
+        [Empty; 4],
+        [Empty; 4],
+    ]);
+    // let mut wins = 0;
+    // let mut losses = 0;
+    // loop {
+    //     let game = Game::generate_random(12, 3);
+    //     println!("{game:?}");
+    //     if Solver::new(game).solve() {
+    //         wins += 1;
+    //     } else {
+    //         losses += 1;
     //     }
+    //     println!("Wins: {wins}\nLoss: {losses}");
     // }
-    // println!("Game: {:?}", game);
+    let mut solver = Solver::new(game.clone());
+    for (from, to) in solver
+        .get_solutions()
+        .unwrap()
+        .iter()
+        .nth(0)
+        .unwrap()
+        .iter()
+    {
+        println!("Game: {:?}", game);
+        println!("Move {from} to {to}");
+        if !game.pour(from - 1, to - 1) {
+            println!("MOVE INVALID");
+        }
+    }
+    println!("Game: {:?}", game);
 }
 
 #[cfg(test)]

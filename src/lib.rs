@@ -10,6 +10,42 @@ pub enum Color {
     Full(u8),
 }
 
+#[derive(Clone, Copy, Debug)]
+pub enum NamedColor {
+    Empty,
+    Red,
+    Orange,
+    Yellow,
+    Moss,
+    Lime,
+    Green,
+    Sky,
+    Navy,
+    Purple,
+    Pink,
+    Brown,
+    Grey,
+}
+
+impl NamedColor {
+    fn into_u8(self) -> u8 {
+        match self {
+            NamedColor::Empty => 0,
+            NamedColor::Red => 1,
+            NamedColor::Orange => 2,
+            NamedColor::Yellow => 3,
+            NamedColor::Moss => 4,
+            NamedColor::Lime => 5,
+            NamedColor::Green => 6,
+            NamedColor::Sky => 7,
+            NamedColor::Navy => 8,
+            NamedColor::Purple => 9,
+            NamedColor::Pink => 10,
+            NamedColor::Brown => 11,
+            NamedColor::Grey => 12,
+        }
+    }
+}
 impl Color {
     pub fn new(number: u8) -> Color {
         if number == 0 {
@@ -153,9 +189,28 @@ impl Game {
                 map.pop().unwrap(),
             ])
         }
+        let mut clumps = 0;
+        let mut set = HashSet::new();
+        for tube in tubes.iter() {
+            if tube[0] == tube[1] {
+                clumps += 1;
+            }
+            if tube[1] == tube[2] {
+                clumps += 1;
+            }
+            if tube[2] == tube[3] {
+                clumps += 1;
+            }
+            set.insert(tube[3]);
+        }
         for _ in 0..num_empty {
             tubes.push([0; 4]);
         }
+        let base_missing = num_tubes as usize - set.len();
+        let min_solvable = (num_tubes as usize) * 3 - clumps + base_missing;
+        let max_solvable = min_solvable + num_empty as usize;
+        println!("Min solvable in {min_solvable}");
+        println!("Max solvable in {max_solvable}");
         Game::new(tubes)
     }
 
@@ -164,7 +219,21 @@ impl Game {
         let game_state: Vec<Tube> = number_state
             .iter()
             .enumerate()
-            .map(|(index, nums)| Tube::new(*nums, index + 1))
+            .map(|(index, &nums)| Tube::new(nums, index + 1))
+            .collect();
+        Game {
+            state: game_state,
+            size,
+            moves: vec![],
+        }
+    }
+
+    pub fn from_named(number_state: Vec<[NamedColor; 4]>) -> Game {
+        let size: usize = number_state.len();
+        let game_state: Vec<Tube> = number_state
+            .into_iter()
+            .enumerate()
+            .map(|(index, nums)| Tube::new(nums.map(|color| color.into_u8()), index + 1))
             .collect();
         Game {
             state: game_state,
